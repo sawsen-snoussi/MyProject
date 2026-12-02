@@ -13,20 +13,28 @@ phone_validator = RegexValidator(
 )
 
 
-# Validation de la date de naissance : date antérieure à aujourd'hui
+# Validation de la date de naissance
 def validate_past_date(value):
     if value >= timezone.localdate():
-        raise ValidationError("La date de naissance doit être antérieure à aujourd'hui.")
+        raise ValidationError(
+            "La date de naissance doit être antérieure à aujourd'hui."
+        )
 
 
 # Modèle utilisateur personnalisé
 class User(AbstractUser):
-    pass
+    class Meta:
+        verbose_name = "Utilisateur"
+        verbose_name_plural = "Utilisateurs"
 
 
 # Modèle spécialité
 class Specialty(models.Model):
     name = models.CharField(max_length=255)
+
+    class Meta:
+        verbose_name = "Spécialité"
+        verbose_name_plural = "Spécialités"
 
     def __str__(self):
         return self.name
@@ -52,6 +60,10 @@ class Doctor(User):
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Médecin"
+        verbose_name_plural = "Médecins"
 
     def __str__(self):
         return f"{self.last_name} {self.first_name}"
@@ -81,6 +93,10 @@ class Patient(User):
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Patient"
+        verbose_name_plural = "Patients"
 
     def __str__(self):
         return f"{self.last_name} {self.first_name}"
