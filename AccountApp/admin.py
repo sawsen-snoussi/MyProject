@@ -66,7 +66,8 @@ class DoctorAdmin(admin.ModelAdmin):
         'license_number',
         'phone',
     )
-
+    list_filter = ('specialties',)
+    ordering = ('last_name',)
     filter_horizontal = ('specialties',)
 
 

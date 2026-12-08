@@ -1,10 +1,9 @@
 
 from django.db import models
-from django.core.exceptions import ValidationError
+from django.core.validators import MinValueValidator, FileExtensionValidator
 from django.utils import timezone
-
 from AccountApp.models import Doctor, Patient
-
+from django.core.exceptions import ValidationError
 
 class Appointment(models.Model):
 
@@ -12,9 +11,9 @@ class Appointment(models.Model):
 
     prescription = models.FileField(
         blank=True,
-        upload_to='prescriptions/'
+        upload_to='prescriptions/',
+        validators=[FileExtensionValidator(['pdf'])]
     )
-
     class Status(models.TextChoices):
         PENDING = 'PENDING', 'En attente'
         CONFIRMED = 'CONFIRMED', 'Confirmé'
@@ -26,7 +25,10 @@ class Appointment(models.Model):
         default=Status.PENDING
     )
 
-    duration_minutes = models.PositiveIntegerField(default=30)
+    duration_minutes = models.PositiveIntegerField(
+        default=30,
+        validators=[MinValueValidator(1)]
+    )
 
     appointment_date = models.DateTimeField()
 
