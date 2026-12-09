@@ -1,7 +1,12 @@
+
 from django.shortcuts import render, get_object_or_404
+from django.views.generic import ListView, DetailView, CreateView
+from django.urls import reverse
 from AccountApp.models import Patient
 from AppointmentApp.models import Appointment
 
+
+# Partie IV : Liste des rendez-vous selon le statut
 def ListRendezVous(request, status):
     statuts = {
         'en-attente': Appointment.Status.PENDING,
@@ -17,6 +22,7 @@ def ListRendezVous(request, status):
     })
 
 
+# Partie IV : Détails d'un rendez-vous
 def DetailRdv(request, patient_id, rdv_id):
     patient = get_object_or_404(Patient, id=patient_id)
 
@@ -30,3 +36,42 @@ def DetailRdv(request, patient_id, rdv_id):
         'patient': patient,
         'rdv': rdv,
     })
+
+
+# Q13 : Liste de tous les rendez-vous
+class ListRendezVousView(ListView):
+    model = Appointment
+    template_name = 'appointments/list_appointments.html'
+    context_object_name = 'rendez_vous'
+    ordering = ['appointment_date']
+
+
+# Q14 : Détails d'un rendez-vous
+class DetailRendezVousView(DetailView):
+    model = Appointment
+    template_name = 'appointments/detail_appointment.html'
+    context_object_name = 'rdv'
+
+
+# Q15 : Prendre un rendez-vous
+class PrendreRdv(CreateView):
+    model = Appointment
+    template_name = 'appointments/prendre_rdv.html'
+    fields = ['doctor', 'appointment_date', 'reason']
+
+    def form_valid(self, form):
+        patient = get_object_or_404(
+            Patient,
+            id=self.kwargs['patient_id']
+        )
+
+        form.instance.patient = patient
+        form.instance.status = Appointment.Status.PENDING
+
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return reverse(
+            'mes_rdv',
+            kwargs={'patient_id': self.kwargs['patient_id']}
+        )

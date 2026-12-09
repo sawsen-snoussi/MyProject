@@ -1,0 +1,21 @@
+
+<h1>Liste des rendez-vous</h1>
+
+{% for rdv in rendez_vous %}
+    <p>
+        Patient : {{ rdv.patient }}
+        <br>
+        Médecin : {{ rdv.doctor }}
+        <br>
+        Date : {{ rdv.appointment_date|date:"d/m/Y H:i" }}
+        <br>
+        Statut : {{ rdv.get_status_display }}
+        <br>
+
+        <a href="{% url 'appointment_detail' rdv.id %}">
+            Détails
+        </a>
+    </p>
+{% empty %}
+    <p>Aucun rendez-vous trouvé.</p>
+{% endfor %}

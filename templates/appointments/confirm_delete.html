@@ -1,0 +1,14 @@
+
+<h1>Supprimer le rendez-vous</h1>
+
+<p>Voulez-vous vraiment supprimer ce rendez-vous ?</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <button type="submit">Confirmer la suppression</button>
+</form>
+
+<a href="{% url 'mes_rdv' rdv.patient_id %}">
+    Annuler
+</a>
