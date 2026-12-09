@@ -1,9 +1,10 @@
 
 from django.shortcuts import render, get_object_or_404
-from django.views.generic import ListView, DetailView, CreateView
+from django.views.generic import ListView, DetailView, CreateView, UpdateView
 from django.urls import reverse
 from AccountApp.models import Patient
 from AppointmentApp.models import Appointment
+from .forms import AppointmentForm
 
 
 # Partie IV : Liste des rendez-vous selon le statut
@@ -36,6 +37,26 @@ def DetailRdv(request, patient_id, rdv_id):
         'patient': patient,
         'rdv': rdv,
     })
+
+
+# Q10 : Modifier un rendez-vous
+class UpdateRdv(UpdateView):
+    model = Appointment
+    form_class = AppointmentForm
+    template_name = 'appointments/update_rdv.html'
+    context_object_name = 'rdv'
+
+    def get_queryset(self):
+        return Appointment.objects.filter(
+            patient_id=self.kwargs['patient_id'],
+            status=Appointment.Status.PENDING
+        )
+
+    def get_success_url(self):
+        return reverse(
+            'mes_rdv',
+            kwargs={'patient_id': self.object.patient_id}
+        )
 
 
 # Q13 : Liste de tous les rendez-vous

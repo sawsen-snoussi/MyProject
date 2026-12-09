@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Gestion Cabinet Médical{% endblock %}</title>
+</head>
+<body>
+
+    <header>
+        <h1>Gestion Cabinet Médical</h1>
+
+        {% if user.is_authenticated %}
+            <nav>
+                <a href="{% url 'list_patient' %}">Patients</a> |
+                <a href="{% url 'list_medecin' %}">Médecins</a> |
+                <a href="{% url 'appointments_list' %}">Rendez-vous</a>
+            </nav>
+
+            <p>Bienvenue {{ user.username }}</p>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Se déconnecter</button>
+            </form>
+        {% endif %}
+    </header>
+
+    <hr>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

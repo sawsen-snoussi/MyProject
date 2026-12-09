@@ -1,4 +1,4 @@
-
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import HttpResponse
 from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
@@ -55,7 +55,7 @@ class DetailSpecialtyView(DetailView):
 
 
 # Q9 : Liste des patients
-class ListPatient(ListView):
+class ListPatient(LoginRequiredMixin, ListView):
     model = Patient
     template_name = 'accounts/list_patients.html'
     context_object_name = 'patients'
@@ -84,27 +84,8 @@ class MesRdv(ListView):
         return context
 
 
-# Q10 : Modifier un rendez-vous
-class UpdateRdv(UpdateView):
-    model = Appointment
-    template_name = 'appointments/update_rdv.html'
-    context_object_name = 'rdv'
-    fields = ['appointment_date', 'reason']
 
-    def get_queryset(self):
-        return Appointment.objects.filter(
-            patient_id=self.kwargs['patient_id'],
-            status=Appointment.Status.PENDING
-        )
-
-    def get_success_url(self):
-        return reverse(
-            'mes_rdv',
-            kwargs={'patient_id': self.object.patient_id}
-        )
-
-
-# Q11 : Annuler un rendez-vous
+# Q11 
 @require_POST
 def AnnulerRdv(request, patient_id, rdv_id):
     rdv = get_object_or_404(
@@ -119,7 +100,7 @@ def AnnulerRdv(request, patient_id, rdv_id):
     return redirect('mes_rdv', patient_id=patient_id)
 
 
-# Q12 : Supprimer un rendez-vous
+# Q12 
 class DeleteRdv(DeleteView):
     model = Appointment
     template_name = 'appointments/confirm_delete.html'

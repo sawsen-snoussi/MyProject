@@ -1,5 +1,11 @@
 
-<h1>Liste des patients</h1>
+{% extends 'base.html' %}
+
+{% block title %}Liste des patients{% endblock %}
+
+{% block content %}
+
+<h2>Liste des patients</h2>
 
 {% for patient in patients %}
     <p>
@@ -12,3 +18,5 @@
 {% empty %}
     <p>Aucun patient trouvé.</p>
 {% endfor %}
+
+{% endblock %}

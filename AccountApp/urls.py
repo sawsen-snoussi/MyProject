@@ -1,6 +1,7 @@
 
 from django.urls import path
 from . import views
+from AppointmentApp import views as appointment_views
 
 urlpatterns = [
     # Partie IV
@@ -19,10 +20,10 @@ urlpatterns = [
 
     path(
         'patient/<int:patient_id>/rendez-vous/<int:pk>/modifier/',
-        views.UpdateRdv.as_view(),
+        appointment_views.UpdateRdv.as_view(),
         name='update_rdv'
     ),
-
+    
     path(
         'patient/<int:patient_id>/rendez-vous/<int:rdv_id>/annuler/',
         views.AnnulerRdv,
